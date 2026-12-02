@@ -1720,6 +1720,10 @@ class StorageManager {
           profile.phone = fallback.phone;
           changed = true;
         }
+        if (fallback.role && fallback.role !== profile.role) {
+          profile.role = fallback.role;
+          changed = true;
+        }
         if (realSocials.length > 0) {
           profile.socialLinks = realSocials;
           changed = true;

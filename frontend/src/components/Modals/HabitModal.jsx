@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo, useRef, useCallback } from 'react';
 import { useHabits } from '../../context/HabitsContext';
 import { useLanguage } from '../../context/LanguageContext';
 import { HabitGlyphIcon } from '../Common/AppIcons';
@@ -60,6 +60,20 @@ export function HabitModal({ isOpen, onClose, habitToEdit }) {
   }, [habitToEdit, isOpen, lang]);
 
   const [submitting, setSubmitting] = useState(false);
+  const descTextareaRef = useRef(null);
+
+  const resizeDescriptionTextarea = useCallback(() => {
+    const el = descTextareaRef.current;
+    if (!el) return;
+    el.style.height = 'auto';
+    el.style.height = `${Math.max(48, el.scrollHeight)}px`;
+  }, []);
+
+  useEffect(() => {
+    if (isOpen) {
+      requestAnimationFrame(resizeDescriptionTextarea);
+    }
+  }, [isOpen, description, resizeDescriptionTextarea]);
 
   // Toggle individual day selection
   const handleToggleDay = (dayId) => {
@@ -173,11 +187,15 @@ export function HabitModal({ isOpen, onClose, habitToEdit }) {
           <div className="form-group">
             <label>{lang === 'ru' ? "Описание (необязательно)" : lang === 'en' ? "Description (optional)" : "Tavsif (ixtiyoriy)"}</label>
             <textarea
-              className="form-control"
+              ref={descTextareaRef}
+              className="form-control auto-expand-textarea"
               placeholder={lang === 'ru' ? "Что вам дает эта привычка?" : lang === 'en' ? "What value does this habit bring?" : "Ushbu odat sizga nima beradi?"}
-              rows="2"
+              rows="1"
               value={description}
-              onChange={(e) => setDescription(e.target.value)}
+              onChange={(e) => {
+                setDescription(e.target.value);
+                resizeDescriptionTextarea();
+              }}
             ></textarea>
           </div>
 

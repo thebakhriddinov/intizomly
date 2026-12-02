@@ -126,8 +126,8 @@ self.addEventListener('message', (event) => {
 // Push notifications
 self.addEventListener('push', (event) => {
   let data = {
-    title: 'Intizomly Eslatmasi 🔥',
-    message: 'Bugungi odatlaringizni tekshiring va streakni saqlab qoling!'
+    title: 'Intizomly ☀️',
+    message: "Bugungi vazifalarni bajaring va intizomni yo'qotmang!"
   };
 
   if (event.data) {

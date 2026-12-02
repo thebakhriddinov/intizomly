@@ -103,7 +103,7 @@ function HabitCardComponent({ habit, onEdit, onDelete, isPinned = false, isCurre
 
             {habit.time && (
               <span className={`habit-time-badge ${isCurrentActive ? 'is-active-now' : ''}`} title={`Rejalashtirilgan vaqt: ${habit.time}`}>
-                <IconClock size={11} color={isCurrentActive ? '#10B981' : 'var(--text-muted)'} />
+                <IconClock size={11} color={isCurrentActive ? 'var(--primary-accent, #10B981)' : 'var(--text-muted)'} />
                 <span>{habit.time}</span>
               </span>
             )}

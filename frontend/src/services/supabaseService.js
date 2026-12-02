@@ -30,7 +30,8 @@ export function normalizeProfile(raw) {
   }
 
   const avatarUrl = raw.avatar_url || raw.avatarUrl || (raw.avatar_gradient && (raw.avatar_gradient.startsWith('data:image') || raw.avatar_gradient.startsWith('http')) ? raw.avatar_gradient : '') || '';
-  const avatarGradient = raw.avatar_gradient || raw.avatarGradient || 'linear-gradient(135deg, #10b981, #06b6d4)';
+  const avatarGradient =
+    raw.avatar_gradient || raw.avatarGradient || 'linear-gradient(135deg, #10b981, #06b6d4)';
 
   let socialLinks = [];
   if (Array.isArray(raw.social_links)) socialLinks = raw.social_links;

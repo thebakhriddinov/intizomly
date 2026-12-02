@@ -88,7 +88,7 @@ function SidebarComponent({
           >
             <IconFocus size={18} />
             <span>{t('navReminder') || 'Focus'}</span>
-            <span className="sidebar-badge-shelby" style={{ background: 'rgba(16, 185, 129, 0.15)', color: '#10b981', borderColor: 'rgba(16, 185, 129, 0.3)' }}>20m</span>
+            <span className="sidebar-badge-shelby" style={{ background: 'var(--primary-accent-subtle, rgba(16, 185, 129, 0.15))', color: 'var(--primary-accent, #10b981)', borderColor: 'var(--primary-accent-border, rgba(16, 185, 129, 0.3))' }}>20m</span>
           </button>
 
           {/* Tab 4: Rankings */}

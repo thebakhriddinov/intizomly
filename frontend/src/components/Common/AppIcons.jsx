@@ -141,7 +141,7 @@ export function IconFlame({ size = 20, className = '' }) {
   );
 }
 
-export function IconShield({ size = 22, className = '', color = '#10B981' }) {
+export function IconShield({ size = 22, className = '', color = 'var(--primary-accent, #10B981)' }) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={`app-icon app-icon-shield ${className}`}>
       <path
@@ -221,10 +221,10 @@ export function IconCrown({ size = 22, className = '' }) {
   );
 }
 
-export function IconLightning({ size = 20, className = '', color = '#B6F36B' }) {
+export function IconLightning({ size = 20, className = '', color = 'var(--primary-accent, #B6F36B)' }) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={`app-icon app-icon-lightning ${className}`}>
-      <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" fill="rgba(182, 243, 107, 0.25)" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+      <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" fill="var(--primary-accent-subtle, rgba(182, 243, 107, 0.25))" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }
@@ -245,7 +245,7 @@ export function IconCategory({ category = 'Tartib', size = 18, className = '' })
   if (norm.includes("sog'") || norm.includes('salomat') || norm.includes('health') || norm.includes('suv')) {
     return (
       <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={`app-cat-icon health ${className}`}>
-        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" stroke="#10B981" strokeWidth="2" fill="rgba(16, 185, 129, 0.2)" />
+        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" stroke="var(--primary-accent, #10B981)" strokeWidth="2" fill="var(--primary-accent-subtle, rgba(16, 185, 129, 0.2))" />
       </svg>
     );
   }
@@ -289,7 +289,7 @@ export function IconCategory({ category = 'Tartib', size = 18, className = '' })
   // Default: Tartib / Intizom
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={`app-cat-icon order ${className}`}>
-      <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" stroke="#B6F36B" strokeWidth="2" fill="rgba(182, 243, 107, 0.2)" strokeLinecap="round" strokeLinejoin="round" />
+      <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" stroke="var(--primary-accent, #B6F36B)" strokeWidth="2" fill="var(--primary-accent-subtle, rgba(182, 243, 107, 0.2))" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }
@@ -627,13 +627,14 @@ export function HabitGlyphIcon({ emoji = '', category = '', title = '', size = 1
           borderRadius: '10px',
           backgroundColor: 'var(--bg-secondary, rgba(255, 255, 255, 0.08))',
           border: '1px solid var(--border-subtle, rgba(255, 255, 255, 0.12))',
-          fontSize: `${size + 2}px`,
+          fontSize: `${size}px`,
           lineHeight: 1,
           flexShrink: 0,
-          userSelect: 'none'
+          userSelect: 'none',
+          verticalAlign: 'middle'
         }}
       >
-        <span style={{ display: 'inline-block' }}>{cleanEmoji}</span>
+        <span className="habit-emoji-glyph" style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', lineHeight: 1, transform: 'translateY(1px)' }}>{cleanEmoji}</span>
       </div>
     );
   }
@@ -641,8 +642,8 @@ export function HabitGlyphIcon({ emoji = '', category = '', title = '', size = 1
   const combined = `${category} ${title}`.toLowerCase();
 
   let IconComponent = IconTarget;
-  let accentColor = '#10B981';
-  let bgColor = 'rgba(16, 185, 129, 0.12)';
+  let accentColor = 'var(--primary-accent, #10B981)';
+  let bgColor = 'var(--primary-accent-subtle, rgba(16, 185, 129, 0.12))';
 
   if (combined.includes('💧') || combined.includes('suv') || combined.includes('water')) {
     IconComponent = IconWater;
@@ -854,7 +855,7 @@ export function IconControl({ size = 20, className = '', color = 'currentColor' 
     <svg viewBox="0 0 24 24" width={size} height={size} fill="none" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
       <circle cx="12" cy="12" r="10" />
       <polyline points="12 6 12 12 16 14" />
-      <path d="M12 2a10 10 0 0 1 10 10" stroke="#10B981" strokeWidth="2.5" />
+      <path d="M12 2a10 10 0 0 1 10 10" stroke="var(--primary-accent, #10B981)" strokeWidth="2.5" />
     </svg>
   );
 }

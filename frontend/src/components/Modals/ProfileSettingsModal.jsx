@@ -99,7 +99,7 @@ export function ProfileSettingsModal({ isOpen, onClose, initialTab = 'profile', 
   };
 
   const handleThemeSelect = (themeName) => {
-    if (!isPremium && themeName !== 'emerald') {
+    if (!isPremium && !isAdmin && themeName !== 'emerald') {
       if (onOpenUpgrade) {
         onClose();
         onOpenUpgrade();
@@ -107,6 +107,14 @@ export function ProfileSettingsModal({ isOpen, onClose, initialTab = 'profile', 
       return;
     }
     updateSettings({ theme: themeName });
+    const themeTitles = {
+      emerald: t('themeEmerald') || 'Zumrad',
+      violet: t('themeViolet') || 'Binafsha',
+      cyber: t('themeCyber') || 'Kiber Moviy',
+      gold: t('themeGold') || 'Oltin Amber',
+      oled: t('themeOled') || 'OLED Qora'
+    };
+    addToast("Mavzu tanlandi! 🎨", themeTitles[themeName] || themeName, "info");
   };
 
   const streak = storage.getGlobalStreak();

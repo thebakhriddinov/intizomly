@@ -125,11 +125,15 @@ export function AddChallengeModal({ isOpen, onClose, onSave }) {
               Qoidalar va Tavsif
             </label>
             <textarea
-              className="form-control"
-              rows="3"
+              className="form-control auto-expand-textarea"
+              rows="2"
               placeholder="Guruh ishtirokchilari nima qilishi kerakligini tushuntiring..."
               value={description}
-              onChange={(e) => setDescription(e.target.value)}
+              onChange={(e) => {
+                setDescription(e.target.value);
+                e.target.style.height = 'auto';
+                e.target.style.height = `${Math.max(64, e.target.scrollHeight)}px`;
+              }}
             />
           </div>
 

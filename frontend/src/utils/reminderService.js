@@ -59,6 +59,40 @@ class ReminderService {
   }
 
   /**
+   * Har kun ertalab (07:00 - 11:59 oralig'ida, asosan 08:00 da) foydalanuvchi telefoniga SMS / Push yuborish
+   */
+  checkDailyMorningNotification(now, dateKey) {
+    try {
+      const hour = now.getHours();
+      if (hour < 7 || hour >= 12) return;
+
+      const sentKey = `intizomly_morning_sms_${dateKey}`;
+      if (typeof localStorage !== 'undefined' && localStorage.getItem(sentKey) === 'true') {
+        return;
+      }
+
+      if (typeof localStorage !== 'undefined') {
+        localStorage.setItem(sentKey, 'true');
+      }
+
+      const title = 'Intizomly ☀️';
+      const body = "Bugungi vazifalarni bajaring va intizomni yo'qotmang!";
+
+      audioManager.playNotification();
+      this.sendNativeNotification(title, body, {
+        url: '/?tab=home',
+        tag: `intizomly-morning-${dateKey}`
+      });
+
+      this.callbacks.forEach((cb) => {
+        try {
+          cb({ title, message: body, isMorningSms: true });
+        } catch (_) {}
+      });
+    } catch (_) {}
+  }
+
+  /**
    * Check all active reminders against current local time
    */
   checkReminders() {
@@ -66,6 +100,9 @@ class ReminderService {
       const now = new Date();
       const timeStr = this.getCurrentTimeStr();
       const dateKey = now.toISOString().split('T')[0];
+
+      // 0. Har kun ertalab barcha foydalanuvchilar telefoniga kunlik SMS / eslatma
+      this.checkDailyMorningNotification(now, dateKey);
 
       const reminders = storage.getReminders();
       if (!Array.isArray(reminders) || reminders.length === 0) return;
